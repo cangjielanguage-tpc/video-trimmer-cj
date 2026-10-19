@@ -589,21 +589,25 @@ public class VideoTrimmerView {
             }
 
             func preparedFunc(): Unit {
-                player.audioInterruptMode = InterruptMode.INDEPENDENT_MODE
-                videoPrepared()
-                if (!isPausePreview) {
-                    trimmerPlay()
+                launch {
+                    player.audioInterruptMode = InterruptMode.INDEPENDENT_MODE
+                    videoPrepared()
+                    if (!isPausePreview) {
+                        trimmerPlay()
+                    }
+                    isNext = false
                 }
-                isNext = false
             }
 
             func completedFunc(): Unit {
-                isPausePreview = true
-                trimmerPause()
-                seekTo(Int32(startTruncationTime))
-                mRedProgressBarPos = 0.0
-                mMediaPlayerStatus.isPlaying = false
-                mMediaPlayerStatus.redLineProgress = mRedProgressBarPos
+                launch {
+                    isPausePreview = true
+                    trimmerPause()
+                    seekTo(Int32(startTruncationTime))
+                    mRedProgressBarPos = 0.0
+                    mMediaPlayerStatus.isPlaying = false
+                    mMediaPlayerStatus.redLineProgress = mRedProgressBarPos
+                }
             }
 
             let callback = StateChangeCallback()
